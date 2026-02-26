@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Présentation : Les APIs</title>
+    <style>
+        body {
+            font-family: 'Courier New', Courier, monospace; 
+            background-color: #0d1117; 
+            color: #c9d1d9;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            text-align: center;
+            padding: 3rem 1rem;
+            border-bottom: 1px solid #30363d;
+            background-color: #161b22;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: #58a6ff; 
+            text-transform: uppercase;
+            margin: 0;
+        }
+
+        .subtitle {
+            color: #8b949e;
+            font-family: sans-serif;
+            margin-top: 10px;
+            font-size: 1.1rem;
+        }
+        main {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        details > summary { list-style: none; }
+        details > summary::-webkit-details-marker { display: none; }
+
+        .slide {
+            border: 1px solid #30363d;
+            background-color: #161b22;
+            margin-bottom: 1.5rem;
+            border-radius: 6px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+        }
+
+        summary {
+            font-size: 1.8rem; 
+            padding: 1.5rem;
+            cursor: pointer;
+            font-weight: bold;
+            color: #c9d1d9;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.2s;
+            font-family: sans-serif;
+        }
+
+        summary:hover {
+            background-color: #21262d;
+            color: #fff;
+        }
+
+        summary::after {
+            content: '+';
+            font-size: 2rem;
+            color: #58a6ff;
+            transition: transform 0.3s;
+        }
+
+        details[open] summary::after {
+            transform: rotate(45deg); 
+        }
+
+        details[open] summary {
+            border-bottom: 1px solid #30363d;
+            color: #58a6ff;
+        }
+
+        .content-wrapper {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.4s ease-out;
+        }
+
+        details[open] .content-wrapper {
+            grid-template-rows: 1fr;
+        }
+
+        .content {
+            overflow: hidden;
+        }
+
+        .text-content {
+            padding: 2rem;
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+
+        h2 {
+            color: #58a6ff;
+            margin-top: 0;
+            font-size: 1.4rem;
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+        
+        li { margin-bottom: 10px; }
+
+        .code {
+            background-color: #000;
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: #ff7b72; 
+            font-family: 'Courier New', monospace;
+        }
+
+        .highlight {
+            color: #7ee787; 
+            font-weight: bold;
+        }
+        
+        .box {
+            background: #21262d;
+            border-left: 4px solid #58a6ff;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Comprendre les APIs</h1>
+        <p class="subtitle">Exposé interactif : Application Programming Interface</p>
+    </header>
+
+    <main>
+
+        <details class="slide" open>
+            <summary>1. C'est quoi une API ?</summary>
+            <div class="content-wrapper">
+                <div class="content">
+                    <div class="text-content">
+                        <h2>L'analogie du Restaurant</h2>
+                        <p>Pour comprendre simplement, imaginons un restaurant.</p>
+                        <ul>
+                            <li><strong>Vous (Le Client) :</strong> Vous êtes dans la salle à manger. Vous ne pouvez pas entrer dans la cuisine (c'est interdit).</li>
+                            <li><strong>La Cuisine (Le Serveur) :</strong> C'est là où on prépare les données.</li>
+                            <li><strong>Le Serveur (L'API) :</strong> C'est l'intermédiaire. Vous donnez votre commande (Requête), le serveur la transmet à la cuisine, et revient avec votre plat (Réponse).</li>
+                        </ul>
+                        <div class="box">
+                            <strong>Définition technique :</strong> Une API est un ensemble de règles qui permet à deux applications de communiquer entre elles sans que l'une n'ait besoin de connaître le code interne de l'autre.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </details>
+
+        <details class="slide">
+            <summary>2. Comment ça marche ?</summary>
+            <div class="content-wrapper">
+                <div class="content">
+                    <div class="text-content">
+                        <h2>La Requête et la Réponse</h2>
+                        <p>Tout se passe via le protocole <span class="code">HTTP</span> (le même que pour les sites web).</p>
+                        <br>
+                        <p>Le cycle se déroule en 4 étapes :</p>
+                        <ol style="margin-left: 20px;">
+                            <li><strong>Le Client envoie une demande (Requête) :</strong><br>
+                            <em>"Hey API météo, donne-moi la température à Paris."</em></li>
+                            <li><strong>L'API reçoit et traite :</strong><br>
+                            Elle vérifie si la demande est autorisée (souvent avec une <span class="code">Clé API</span>).</li>
+                            <li><strong>Le Serveur exécute l'action :</strong><br>
+                            Il va chercher les données dans sa base de données.</li>
+                            <li><strong>L'API renvoie la réponse :</strong><br>
+                            Elle envoie les données, souvent au format <span class="code">JSON</span> (un format texte léger).<br>
+                            <code>{ "ville": "Paris", "temp": 18 }</code></li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </details>
+
+        <details class="slide">
+            <summary>3. Les types d'API</summary>
+            <div class="content-wrapper">
+                <div class="content">
+                    <div class="text-content">
+                        <p>Il existe plusieurs architectures, mais voici les plus courantes :</p>
+                        <ul>
+                            <li><span class="code">REST</span> (Representational State Transfer) : <br>
+                            La plus populaire aujourd'hui. Elle utilise des verbes HTTP standards comme <span class="highlight">GET</span> (lire), <span class="highlight">POST</span> (créer), <span class="highlight">PUT</span> (modifier), <span class="highlight">DELETE</span> (supprimer).</li>
+                            <br>
+                            <li><span class="code">SOAP</span> (Simple Object Access Protocol) : <br>
+                            Plus ancien, plus rigide et lourd. Utilisé encore dans les grandes banques ou administrations pour la sécurité.</li>
+                            <br>
+                            <li><span class="code">GraphQL</span> : <br>
+                            Une alternative moderne à REST qui permet au client de demander <strong>exactement</strong> les données dont il a besoin (ni plus, ni moins).</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </details>
+
+        <details class="slide">
+            <summary>4. Exemples au quotidien</summary>
+            <div class="content-wrapper">
+                <div class="content">
+                    <div class="text-content">
+                        <p>Vous utilisez des APIs tous les jours sans le savoir :</p>
+                        
+                        <div class="box">
+                            <strong>Applications Bancaires :</strong><br>
+                            Quand vous consultez votre solde sur votre téléphone, l'appli parle à l'API de votre banque.
+                        </div>
+
+                        <div class="box">
+                            <strong>Uber / Booking :</strong><br>
+                            Ils utilisent l'API de Google Maps pour afficher la carte et calculer l'itinéraire. Ils n'ont pas créé leur propre carte du monde !
+                        </div>
+
+                        <div class="box">
+                            <strong>Météo :</strong><br>
+                            Votre application météo interroge l'API d'un service météorologique mondial pour avoir les prévisions.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </details>
+
+        <details class="slide">
+            <summary>5. Conclusion</summary>
+            <div class="content-wrapper">
+                <div class="content">
+                    <div class="text-content">
+                        <h2>Pourquoi c'est essentiel ?</h2>
+                        <p>Les APIs sont le <strong>ciment du numérique moderne</strong>. Elles permettent la collaboration entre services.</p>
+                        <br>
+                        <p>Grâce aux APIs, un développeur n'a pas besoin de tout recréer à zéro. Il peut se concentrer sur son application et "brancher" des fonctionnalités puissantes existantes (paiement, cartes, authentification, etc.).</p>
+                        <br>
+                        <p style="text-align: center; font-size: 1.2rem; color: #7ee787;">
+                            <strong>"Les APIs transforment le web en un immense Lego connecté."</strong>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </details>
+
+    </main>
+
+</body>
+</html>
